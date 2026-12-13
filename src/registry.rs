@@ -5,12 +5,12 @@
 //! CONTRIBUTING.md at M3).
 //!
 //! Provenance for every value in this file is recorded in `research/*.md`
-//! (Seeed wiki pin maps, driver-crate versions, esp-generate 1.4.0 option
+//! (Seeed wiki pin maps, driver-crate versions, esp-generate 2.0.0 option
 //! audit, uferris-bsp 0.1.3 manifest). Unverified values are NOT invented —
 //! they are left `None` and the affected template is gated or omitted.
 
 /// Pinned backend/tool versions for this xiao-generate release (R5).
-pub const ESP_GENERATE_VERSION: &str = "1.4.0";
+pub const ESP_GENERATE_VERSION: &str = "2.0.0";
 pub const UFERRIS_BSP_VERSION: &str = "0.1.3";
 
 // --- ESP `std` stack (M5): cargo-generate + esp-idf-template pins (R5) ---
@@ -276,7 +276,7 @@ pub struct Template {
     pub id: &'static str,
     pub display: &'static str,
     /// esp-generate `-o` options this template's scaffold requires. These sets
-    /// are pre-validated against the 1.4.0 constraint graph (see `ESP_OPTIONS`)
+    /// are pre-validated against the 2.0.0 constraint graph (see `ESP_OPTIONS`)
     /// and compile-verified (see tests + research/upstream).
     pub esp_options: &'static [&'static str],
     /// Extra crates added to `Cargo.toml` after scaffolding.
@@ -406,7 +406,7 @@ impl Variant {
 }
 
 // ---------------------------------------------------------------------------
-// esp-generate 1.4.0 option constraint graph (research/esp-generate-options.md).
+// esp-generate 2.0.0 option constraint graph (research/esp-generate-options.md).
 // This is an INTERNAL backend detail of the esp-hal stack — the esp-generate
 // `-o` flag names below never appear in any user-facing UI or summary text (the
 // universal catalogs above are what the user sees). Used to validate any option

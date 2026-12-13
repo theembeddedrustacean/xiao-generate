@@ -27,7 +27,7 @@ pub fn preflight() -> Result<String> {
     if !out.status.success() {
         bail!("`esp-generate --version` failed");
     }
-    // "esp-generate 1.4.0"
+    // "esp-generate 2.0.0"
     let ver = String::from_utf8_lossy(&out.stdout)
         .split_whitespace()
         .nth(1)
@@ -52,7 +52,7 @@ pub fn scaffold(cfg: &Config, consent: Consent) -> Result<()> {
     }
 
     // Defense in depth: our registry option sets are pre-validated, but re-check
-    // against the 1.4.0 constraint graph so we never shell out a combo esp-generate
+    // against the 2.0.0 constraint graph so we never shell out a combo esp-generate
     // would reject (D2). A failure here is an internal registry bug, not user error.
     let opts = cfg.esp_options();
     registry::validate_esp_options(&opts)

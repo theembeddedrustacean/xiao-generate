@@ -153,7 +153,7 @@ fn run_install(cmd: &str) -> Result<bool> {
 }
 
 fn esp_generate_present() -> bool {
-    // "esp-generate 1.4.0" — only the pinned version counts as present.
+    // "esp-generate 2.0.0" — only the pinned version counts as present.
     Command::new("esp-generate")
         .arg("--version")
         .output()
